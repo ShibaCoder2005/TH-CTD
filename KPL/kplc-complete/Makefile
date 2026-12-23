@@ -19,12 +19,12 @@ kplrun: ${VM_SRCS} interpreter/vm_duongnn.h interpreter/instructions.h
 %.o: %.c
 	${CC} ${CFLAGS} $<
 
-# Dich tests/*.kpl sang RV32IM, chay bang RARS, doi chieu stdout voi may ngan xep.
-# Bien RARS_JAR tro toi rars.jar (mac dinh: ban trong thu muc rars ben canh).
+# So kết quả chạy trên RARS với máy ngăn xếp, cho mọi chương trình trong tests/
+# RARS_JAR trỏ tới file rars.jar
 JAVA ?= java
 RARS_JAR ?= ../../rars/rars.jar
 
-test: kplc
+test: kplc kplrun
 	@JAVA="$(JAVA)" RARS_JAR="$(RARS_JAR)" sh test_riscv.sh
 
 clean:

@@ -1,11 +1,11 @@
-# KPL Compiler – Bài 5: Sinh mã (bản hoàn chỉnh)
+# KPL Compiler – Bài tập lớn: Sinh mã RISC-V
 
 Gồm hai chương trình:
 
-- **`kplc`** – trình biên dịch KPL: dịch file `.kpl` sang mã máy ảo ngăn xếp.
-- **`kplrun`** – máy ảo: chạy file mã do `kplc` sinh ra.
+- **`kplc`** – trình biên dịch KPL: dịch file `.kpl` sang hợp ngữ RISC-V (RV32IM), chạy trên RARS.
+- **`kplrun`** – máy ảo: máy ngăn xếp gốc, chạy các file mã chuẩn trong `tests/expected/` để đối chiếu.
 
-Hướng dẫn đầy đủ cách biên dịch, chạy, kiểm thử và gỡ lỗi: **`HUONG_DAN.pdf`** (nguồn: `HUONG_DAN.md`).
+`HUONG_DAN.pdf` là tài liệu của Bài 5 (máy ngăn xếp), không mô tả phần RISC-V.
 
 ## Biên dịch
 
@@ -13,7 +13,7 @@ Linux / macOS (cần `gcc` và `make`):
 
 ```
 make            # tạo kplc và kplrun
-make test       # dịch tests/*.kpl và so sánh với tests/expected/
+make test RARS_JAR=/duong/dan/rars.jar   # so kết quả RARS với kplrun trên tests/*.kpl
 make clean      # xoá file .o, kplc, kplrun, file tạm của test
 ```
 
@@ -23,10 +23,11 @@ Windows: khuyến nghị dùng WSL hoặc MSYS2 rồi làm như trên. Với Dev
 ## Sử dụng
 
 ```
-./kplc  tests/example2.kpl example2.bin -dump   # dịch, -dump in mã sinh ra
-./kplrun example2.bin                           # chạy
-./kplrun example2.bin -debug                    # chạy từng lệnh (xem bên dưới)
-./kplrun example2.bin -dump                     # chỉ in mã, không chạy
+./kplc tests/example2.kpl example2.s -dump      # dịch, -dump in mã sinh ra
+java -jar rars.jar nc example2.s                # chạy trên RARS
+./kplrun tests/expected/example2                # chạy mã chuẩn trên máy ngăn xếp
+./kplrun tests/expected/example2 -debug         # chạy từng lệnh (xem bên dưới)
+./kplrun tests/expected/example2 -dump          # chỉ in mã, không chạy
 ```
 
 Tuỳ chọn khác của `kplrun`: `-s=<kích thước stack>` (mặc định 2048), `-c=<kích thước mã>` (mặc định 1024).
@@ -47,8 +48,8 @@ xuống dòng còn lại ngay sau số vừa nhập bằng `READI`. Trên Window
 | `scanner.c`, `token.c` | Phân tích từ vựng |
 | `parser.c` | Phân tích cú pháp đệ quy xuống, gọi kiểm tra ngữ nghĩa và sinh mã |
 | `symtab.c`, `semantics.c` | Bảng ký hiệu, kiểm tra ngữ nghĩa, cấp phát offset trong stack frame |
-| `codegen.c` | Các hàm sinh mã (`genLA`, `genCALL`, ...) |
-| `instructions.c` | Tập lệnh máy ảo, ghi/đọc file mã |
+| `codegen.c` | Sinh hợp ngữ RISC-V: mỗi hàm `gen…` in thẳng dãy lệnh tương ứng |
+| `instructions.c` | Tập lệnh máy ảo gốc, `kplc` không còn dùng |
 | `error.c`, `debug.c` | Báo lỗi, in bảng ký hiệu |
 | `main.c` | Chương trình chính của `kplc` |
 | `interpreter/` | Máy ảo `kplrun` (`VM_duongnn.c`, `main.c`, có `instructions.c/h` riêng) |
