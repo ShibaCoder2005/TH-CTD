@@ -482,7 +482,6 @@ void compileAssignSt(void) {
   Type* expType;
   int leftCount = 0;
   int i;
-  int tempBase;
 
   eat(TK_IDENT);
   obj = checkDeclaredLValueIdent(currentToken->string);
@@ -523,10 +522,7 @@ void compileAssignSt(void) {
     return;
   }
 
-  /* Gán đồng thời: tính RHS vào biến tạm rồi gán sang LHS */
-  tempBase = symtab->currentScope->frameSize;
-  genINT(leftCount);
-
+  /* Gán đồng thời: đẩy lần lượt từng cặp (địa chỉ, giá trị), xong hết mới lưu */
   for (i = 0; i < leftCount; i++) {
     if (i > 0) {
       if (lookAhead->tokenType != SB_COMMA)
@@ -534,21 +530,15 @@ void compileAssignSt(void) {
               lookAhead->lineNo, lookAhead->colNo);
       eat(SB_COMMA);
     }
-    genLA(0, tempBase + i);
+    genAssignLValueAddress(leftObjs[i]);
     expType = compileExpression();
     checkTypeEquality(leftTypes[i], expType);
-    genST();
   }
   if (lookAhead->tokenType == SB_COMMA)
     error(ERR_PARAMETERS_ARGUMENTS_INCONSISTENCY,
           lookAhead->lineNo, lookAhead->colNo);
-
-  for (i = 0; i < leftCount; i++) {
-    genAssignLValueAddress(leftObjs[i]);
-    genLV(0, tempBase + i);
+  for (i = 0; i < leftCount; i++)
     genST();
-  }
-  genDCT(leftCount);
 }
 
 void compileCallSt(void) {
