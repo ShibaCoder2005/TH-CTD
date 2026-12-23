@@ -1,0 +1,7 @@
+Program LineComment;
+Var n : Integer; // bien n
+Begin
+  n := 1 / 2; // phep chia, khong phai comment
+  // dong comment nay bi bo qua
+  n := n + 1
+End.

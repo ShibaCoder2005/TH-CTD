@@ -1,0 +1,16 @@
+Program Bai2Demo; (* Mo rong bo tu vung KPL *)
+Var
+  msg : String;
+  data : Bytes;
+  n : Integer;
+  r : Integer;
+Begin
+  msg := "Hello KPL";   // hang xau ky tu
+  data := 255;
+  n := 2 ** 10;         // luy thua 2^10
+  r := n % 7;           // phep toan lay phan du
+  n := n * 3 / 2;       // nhan va chia, phan biet * voi **
+  Repeat
+    n := n - 1
+  Until n <= 0;
+End.

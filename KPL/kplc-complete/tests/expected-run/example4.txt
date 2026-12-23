@@ -1,0 +1,5 @@
+10
+20
+30
+1
+Press any key to exit...

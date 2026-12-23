@@ -1,0 +1,11 @@
+Program SumTest;
+(* Final exam: sum expression *)
+Var s : Integer;
+Begin
+  s := sum 1, 2, 3, 4;
+  Call WriteI(s);
+  Call WriteLn;
+  s := sum s, 10, sum 5, 5;
+  Call WriteI(s);
+  Call WriteLn;
+End.

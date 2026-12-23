@@ -1,0 +1,13 @@
+Program Swap;
+(* Final exam: parallel assign swap *)
+Var x : Integer;
+    y : Integer;
+Begin
+  x := 1;
+  y := 2;
+  x, y := y, x;
+  Call WriteI(x);
+  Call WriteLn;
+  Call WriteI(y);
+  Call WriteLn;
+End.

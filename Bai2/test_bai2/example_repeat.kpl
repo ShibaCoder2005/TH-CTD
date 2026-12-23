@@ -1,0 +1,8 @@
+Program RepeatDemo;
+Var i : Integer;
+Begin
+  i := 0;
+  Repeat
+    i := i + 1
+  Until i >= 10;
+End.

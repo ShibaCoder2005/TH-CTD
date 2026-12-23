@@ -1,0 +1,4 @@
+Program BadString;
+Begin
+  Call Write("unclosed
+End.

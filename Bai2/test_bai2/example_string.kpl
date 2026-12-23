@@ -1,0 +1,7 @@
+Program StringDemo;
+Var s : String;
+Begin
+  s := "ABC";
+  If s != "ABC" Then
+    Call WriteLn;
+End.

@@ -1,0 +1,9 @@
+Program PowerMod;
+Var x : Integer;
+    y : Bytes;
+Begin
+  x := 2 ** 10 * 3;
+  y := x % 256;
+  If x >= 100 Then
+    x := x / 2
+End.
